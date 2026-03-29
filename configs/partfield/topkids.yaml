@@ -1,0 +1,51 @@
+result_name: output/partfield_features/topkids
+
+continue_ckpt: checkpoints/model_objaverse.ckpt
+
+
+clustering:
+  dump_dir: "output/partfield_clustering/topkids"
+  max_clusters: 20
+  use_agglo: True
+  option: 0
+
+processing:
+  num_parts: 10
+
+rendering:
+  output_dir: "output/part_rendering/topkids"
+  azim_front: 180
+  elev_front: -90
+  azim_back: 0
+  elev_back: 90
+
+gpt:
+  output_dir: "output/gpt_inference/topkids"
+
+features:
+  output_dir: "output/features/topkids"
+
+triplane_channels_low: 128
+triplane_channels_high: 512
+triplane_resolution: 128
+
+n_point_per_face: 1000
+n_sample_each: 10000
+is_pc : False
+remesh_demo : False
+
+dataset:
+  type: "Mix"
+  data_path: "../../data/matching/TOPKIDS/off"
+  train_batch_size: 1
+  val_batch_size: 1
+  train_num_workers: 8
+
+loss:
+  triplet: 1.0
+
+use_2d_feat: False
+pvcnn:
+  point_encoder_type: 'pvcnn'
+  z_triplane_channels: 256
+  z_triplane_resolution: 128
